@@ -1,29 +1,40 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
 
+void MainWindow::changeState(bool &state){
+
+}
+void onStepIncreased(bool state){
+    printf("working");
+
+}
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
-    m_button = new QPushButton("My Button", this);
-    m_button->setGeometry(QRect(QPoint(300, 100), QSize(200, 50)));
-    QPushButton *wall = new QPushButton("&Wall", this);
-    wall->setGeometry(QRect(QPoint(500, 500), QSize(300,300)));
     ui->setupUi(this);
-    for (int i = 0; i<5; i++){
-        QPushButton *tempButton = new QPushButton("&Wall",this);
-        tempButton->setGeometry(QRect(QPoint(i*100,400), QSize(100,100)));
-        connect(tempButton, &QPushButton::clicked, this, &MainWindow::handleButton);
+    bool stateArray[10];
+    QPushButton *btnArray[10];
+    for (int i = 0; i<10; i++){
+        btnArray[i]= new QPushButton("&Wall",this);
+        stateArray[i]=false;
+        //QPushButton *tempButton = new QPushButton("&Wall",this);
+        btnArray[i]->setGeometry(QRect(QPoint((i*50)+100,100), QSize(30,100)));
+        QPalette pal = btnArray[i]->palette();
+        pal.setColor(QPalette::Button, QColor(Qt::blue));
+        btnArray[i]->setAutoFillBackground(true);
+        btnArray[i]->setPalette(pal);
+        btnArray[i]->update();
+        //connect(btnArray[i], &QPushButton::clicked, this, [this]{&MainWindow::changeState(stateArray[i]);});
+        connect(btnArray[i], &QPushButton::clicked, this, [this, i, stateArray]{onStepIncreased(stateArray[i]);});
+        //connect(btnArray[i],  &QPushButton::clicked, this, [this]{ onStepIncreased(1); });
+        //connect(btnArray[i], &QPushButton::clicked, this, [this, i, stateArray]{&MainWindow::changeState(stateArray[i]);});
+        //connect(action50,    &QAction::triggered,   this, [this]{ onStepIncreased(50)                   ;});
     }
 
 }
-void MainWindow::handleButton()
-{
-    // change the text
-    m_button->setText("Example");
-    // resize button
-    m_button->resize(100,100);
-}
+
+
 MainWindow::~MainWindow()
 {
     delete ui;
