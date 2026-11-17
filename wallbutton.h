@@ -8,6 +8,13 @@ private:
     QPushButton *m_button;
 public:
     WallButton();
+    WallButton(QPushButton *button, bool state){
+        m_state = state;
+        m_button = button;
+    }
+    bool getState(){
+        return m_state;
+    }
 
 };
 

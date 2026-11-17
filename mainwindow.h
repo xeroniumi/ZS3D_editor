@@ -18,8 +18,7 @@ public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
 private slots:
-    //void handleButton();
-    void changeState(bool &);
+
 
 private:
     QPushButton *m_button;
