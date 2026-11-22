@@ -3,6 +3,8 @@
 
 #include <QMainWindow>
 #include <QPushButton>
+#include <QScrollArea>
+#include <QListView>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
