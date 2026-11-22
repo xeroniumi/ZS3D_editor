@@ -5,6 +5,7 @@
 #include <QPushButton>
 #include <QScrollArea>
 #include <QListView>
+#include <QAction>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {

@@ -1,21 +1,21 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
 
-static bool stateArrayVertical[100][100];
-static bool stateArrayHorizontal[100][100];
-static QPushButton *btnArrayVertical[20][20];
-static QPushButton *btnArrayHorizontal[20][20];
+static bool stateArrayVertical[30][30];
+static bool stateArrayHorizontal[30][30];
+static QPushButton *btnArrayVertical[30][30];
+static QPushButton *btnArrayHorizontal[30][30];
 void stateChangeVertical(int indexOfArrayX, int indexOfArrayY){
     //printf("working");
     stateArrayVertical[indexOfArrayX][indexOfArrayY]=!stateArrayVertical[indexOfArrayX][indexOfArrayY];
     QPalette pal = btnArrayVertical[indexOfArrayX][indexOfArrayY]->palette();
     if (stateArrayVertical[indexOfArrayX][indexOfArrayY]){
         printf("Prawda");
-        pal.setColor(QPalette::Button, QColor(Qt::white));
+        pal.setColor(QPalette::Button, QColor(Qt::darkGray));
     }
     else{
         printf("Falsz");
-        pal.setColor(QPalette::Button, QColor(Qt::darkGray));
+        pal.setColor(QPalette::Button, QColor(Qt::white));
     }
     btnArrayVertical[indexOfArrayX][indexOfArrayY]->setAutoFillBackground(true);
     btnArrayVertical[indexOfArrayX][indexOfArrayY]->setPalette(pal);
@@ -27,11 +27,11 @@ void stateChangeHorizontal(int indexOfArrayX, int indexOfArrayY){
     QPalette pal = btnArrayHorizontal[indexOfArrayX][indexOfArrayY]->palette();
     if (stateArrayHorizontal[indexOfArrayX][indexOfArrayY]){
         printf("Prawda");
-        pal.setColor(QPalette::Button, QColor(Qt::white));
+        pal.setColor(QPalette::Button, QColor(Qt::darkGray));
     }
     else{
         printf("Falsz");
-        pal.setColor(QPalette::Button, QColor(Qt::darkGray));
+        pal.setColor(QPalette::Button, QColor(Qt::white));
     }
     btnArrayHorizontal[indexOfArrayX][indexOfArrayY]->setAutoFillBackground(true);
     btnArrayHorizontal[indexOfArrayX][indexOfArrayY]->setPalette(pal);
@@ -42,7 +42,7 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    int width = 15;
+    int width = 10;
     int height = 10;
 
     for (int i = 0; i<width; i++){
@@ -52,7 +52,7 @@ MainWindow::MainWindow(QWidget *parent)
             //QPushButton *tempButton = new QPushButton("&Wall",this);
             btnArrayVertical[i][j]->setGeometry(QRect(QPoint((i*100)+80,50+(j*75)), QSize(25,35)));
             QPalette pal = btnArrayVertical[i][j]->palette();
-            pal.setColor(QPalette::Button, QColor(Qt::darkGray));
+            pal.setColor(QPalette::Button, QColor(Qt::white));
             btnArrayVertical[i][j]->setAutoFillBackground(true);
             btnArrayVertical[i][j]->setPalette(pal);
             btnArrayVertical[i][j]->update();
@@ -71,7 +71,7 @@ MainWindow::MainWindow(QWidget *parent)
             //QPushButton *tempButton = new QPushButton("&Wall",this);
             btnArrayHorizontal[i][j]->setGeometry(QRect(QPoint((i*100)+25,90+(j*75)), QSize(35,25)));
             QPalette pal = btnArrayHorizontal[i][j]->palette();
-            pal.setColor(QPalette::Button, QColor(Qt::darkGray));
+            pal.setColor(QPalette::Button, QColor(Qt::white));
             btnArrayHorizontal[i][j]->setAutoFillBackground(true);
             btnArrayHorizontal[i][j]->setPalette(pal);
             btnArrayHorizontal[i][j]->update();
