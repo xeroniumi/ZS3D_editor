@@ -37,11 +37,21 @@ void stateChangeHorizontal(int indexOfArrayX, int indexOfArrayY){
     btnArrayHorizontal[indexOfArrayX][indexOfArrayY]->setPalette(pal);
     btnArrayHorizontal[indexOfArrayX][indexOfArrayY]->update();
 }
+QString boolToString(bool value)
+{
+    if (value)
+        return "1";
+
+    return "0";
+}
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    connect(ui->actionNew, &QAction::triggered, this, &MainWindow::New);
+    connect(ui->actionSave, &QAction::triggered, this, &MainWindow::Save);
+    connect(ui->actionSave_as, &QAction::triggered, this, &MainWindow::SaveAs);
     int width = 10;
     int height = 10;
 
@@ -82,13 +92,62 @@ MainWindow::MainWindow(QWidget *parent)
             //connect(action50,    &QAction::triggered,   this, [this]{ onStepIncreased(50)                   ;});
         }
     }
-    //QScrollArea *scrollArea = new QScrollArea;
-    //scrollArea->setWidget(btnArrayVertical);
 
 
 
 }
+void MainWindow::write(QString filename) const
+{
+    QFile file(filename);
+    if (!file.open(QIODevice::WriteOnly | QIODevice::Text)) return;
 
+    QTextStream out(&file);
+    out << "10";
+    out << "\n";
+    for (int i =0; i<10; i++){
+        for (int j=0; j<11;j++){
+            out << boolToString(stateArrayVertical[i][j]);
+        }
+        out << "\n";
+    }
+    out << "10";
+    out << "\n";
+    for (int i =0; i<10; i++){
+        for (int j=0; j<11;j++){
+            out << boolToString(stateArrayHorizontal[i][j]);
+        }
+        out << "\n";
+    }
+    file.close();
+}
+void MainWindow::New(){
+    for (int i =0;i<10;i++){
+        for(int j = 0; j<11;j++){
+            if(stateArrayVertical[i][j]){
+                stateChangeVertical(i,j);
+            }
+        }
+    }
+    for (int i =0;i<10;i++){
+        for(int j = 0; j<11;j++){
+            if(stateArrayHorizontal[i][j]){
+                stateChangeHorizontal(i,j);
+            }
+        }
+    }
+}
+void MainWindow::Save(){
+    QFileDialog dialog(this);
+    dialog.setFileMode(QFileDialog::AnyFile);
+    QString filename = QFileDialog::getSaveFileName(this, tr("Load a file"), "/Documents/", tr("Text files (*.txt)"));
+    MainWindow::write(filename);
+}
+void MainWindow::SaveAs(){
+    QFileDialog dialog(this);
+    dialog.setFileMode(QFileDialog::AnyFile);
+    QString filename = QFileDialog::getSaveFileName(this, tr("Load a file"), "/Documents/", tr("Text files (*.txt)"));
+    MainWindow::write(filename);
+}
 
 MainWindow::~MainWindow()
 {

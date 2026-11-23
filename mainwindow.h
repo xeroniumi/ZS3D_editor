@@ -6,6 +6,7 @@
 #include <QScrollArea>
 #include <QListView>
 #include <QAction>
+#include <QFileDialog>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -20,8 +21,14 @@ class MainWindow : public QMainWindow
 public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
+    //Q_INVOKABLE QByteArray read();
+    //QByteArray data() const ;
+public slots:
+    void write(QString filename) const;
 private slots:
-
+    void New();
+    void Save();
+    void SaveAs();
 
 private:
     QPushButton *m_button;
